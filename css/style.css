@@ -202,3 +202,11 @@ main h2 {
 html{
     scroll-padding-top: 80px;
 }
+
+.text-primary {
+    color: #C2426A !important;
+}
+
+.card-img-top {
+    height: auto;
+}
