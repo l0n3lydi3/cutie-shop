@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://l0n3lydi3.github.io/cutie-shop/sitemap.xml
