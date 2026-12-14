@@ -1,0 +1,11 @@
+# службові файли Windows і macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# налаштування редактора
+.vscode/
+
+# журнали та секрети
+*.log
+.env
