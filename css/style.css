@@ -1,0 +1,204 @@
+/* Виконав: Казакова К.Д. */
+/* Налаштування Bootstrap під дизайн-специфікацію Cutie Shop.
+   Файл підключається після bootstrap.min.css */
+
+/* ---------- 1. Змінні фреймворка: палітра, гарнітура, заокруглення ---------- */
+
+:root {
+    /* палітра з ЛР №1 */
+    --bs-body-bg: #FFF5F3;
+    --bs-body-color: #372721;
+    --bs-secondary-color: #786563;          /* text-body-secondary */
+    --bs-tertiary-bg-rgb: 255, 255, 255;    /* bg-body-tertiary: біла шапка */
+    --bs-primary: #F06C8F;
+    --bs-primary-rgb: 240, 108, 143;        /* text-primary */
+    --bs-dark-rgb: 55, 39, 33;              /* bg-dark: коричневий підвал */
+    --bs-border-color: #F2DCD7;
+    --bs-link-color-rgb: 55, 39, 33;
+    --bs-link-hover-color-rgb: 240, 108, 143;
+
+    /* гарнітура, міжрядковий інтервал, заокруглення */
+    --bs-body-font-family: 'Inter', 'Arial', sans-serif;
+    --bs-body-line-height: 1.6;
+    --bs-border-radius: 16px;
+    --bs-border-radius-lg: 24px;
+}
+
+/* ---------- 2. Типографіка як у ЛР №4–5 ---------- */
+
+h1, h2, h3, .h5, .navbar-brand {
+    font-family: 'Montserrat', 'Arial', sans-serif;
+    font-weight: 700;                       /* у Bootstrap заголовки 500 */
+}
+
+main h2 {
+    font-size: 1.5rem;                      /* 24 px зі шкали */
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.card-title {
+    font-family: 'Stylish', 'Montserrat', sans-serif;
+    font-size: 1.125rem;
+}
+
+.card-price {
+    font-size: 1.125rem !important;         /* перекриває fs-5 фреймворка */
+}
+
+/* ---------- 3. Банер ---------- */
+
+.hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500 !important;
+    letter-spacing: 0.15em;                 /* врозрядку */
+}
+
+.hero-title {
+    font-size: 2rem;                        /* на телефоні 32 px */
+}
+
+.hero-text {
+    max-width: 60ch;
+    font-size: 1.125rem;
+    font-weight: 400;                       /* клас lead робить текст тонким */
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 3rem;                    /* 48 px */
+    }
+}
+
+/* ---------- 4. Кнопки ---------- */
+
+/* темний текст на акценті дає контраст 4,91:1 */
+.btn-primary {
+    --bs-btn-color: #372721;
+    --bs-btn-bg: #F06C8F;
+    --bs-btn-border-color: #F06C8F;
+    --bs-btn-hover-color: #372721;
+    --bs-btn-hover-bg: #F58BA7;
+    --bs-btn-hover-border-color: #F58BA7;
+    --bs-btn-active-color: #372721;
+    --bs-btn-active-bg: #E85A80;
+    --bs-btn-active-border-color: #E85A80;
+    --bs-btn-focus-shadow-rgb: 240, 108, 143;
+    --bs-btn-font-weight: 500;
+    --bs-btn-border-radius: 24px;
+    transition: background-color 0.25s ease-out, border-color 0.25s ease-out,
+                transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+/* велика кнопка банера: відступи 16 і 32 px, кегль 16 px */
+.btn-lg {
+    --bs-btn-padding-y: 1rem;
+    --bs-btn-padding-x: 2rem;
+    --bs-btn-font-size: 1rem;
+    --bs-btn-border-radius: 24px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(240, 108, 143, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* ---------- 5. Меню ---------- */
+
+.navbar {
+    --bs-navbar-color: #372721;
+    --bs-navbar-hover-color: #F06C8F;
+    --bs-navbar-active-color: #F06C8F;
+}
+
+.navbar .nav-link {
+    position: relative;
+    font-weight: 500;
+}
+
+/* лінія під пунктом меню, що розгортається при наведенні */
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: var(--bs-navbar-nav-link-padding-x);
+    right: var(--bs-navbar-nav-link-padding-x);
+    bottom: 4px;
+    height: 1px;
+    background: #F06C8F;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease-out;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link:focus-visible::after {
+    transform: scaleX(1);
+}
+
+/* ---------- 6. Картки та форма ---------- */
+
+.card {
+    --bs-card-bg: #FFFFFF;                  /* білі картки на рожевому тлі */
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    /* !important, бо клас shadow-sm фреймворка теж має !important */
+    box-shadow: 0 16px 32px rgba(55, 39, 33, 0.12) !important;
+}
+
+/* рамка фокуса полів форми в кольорах палітри */
+.form-control:focus,
+.form-select:focus {
+    border-color: #F58BA7;
+    box-shadow: 0 0 0 0.25rem rgba(240, 108, 143, 0.25);
+}
+
+/* ---------- 7. Анімація появи банера з ЛР №4 ---------- */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-eyebrow {
+    animation: fade-up 0.6s ease-out both;
+}
+
+.hero-title {
+    animation: fade-up 0.6s ease-out 0.15s both;
+}
+
+.hero-text {
+    animation: fade-up 0.6s ease-out 0.3s both;
+}
+
+.hero-button {
+    /* backwards, щоб після анімації працював підйом при наведенні */
+    animation: fade-up 0.6s ease-out 0.45s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+html{
+    scroll-padding-top: 80px;
+}
