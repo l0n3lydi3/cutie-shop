@@ -7,7 +7,7 @@
 HTML5, CSS3, Bootstrap 5.3.9, GitHub Pages
 
 ## Структура
-...
+```text
 
 cutie-shop/
 ├── index.html
@@ -25,7 +25,7 @@ cutie-shop/
     ├── gandalf-443.jpg
     ├── drogon-16.jpg
     └── smaug-124.jpg
-...
+```
 
 ## Запуск локально
 Відкрити файл index.html у браузері.
